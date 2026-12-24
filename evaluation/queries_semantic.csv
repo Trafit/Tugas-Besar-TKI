@@ -1,0 +1,16 @@
+query_id,query,relevant_doc_ids,criteria,base_query_id
+S01,"bantuan pemerintah agar masyarakat berpenghasilan rendah bisa memiliki tempat tinggal",D2;D4;D28;D29;D66;D67;D72;D75;D99;D100,"Parafrase Q01 (topik program/penjualan rumah subsidi untuk MBR)",Q01
+S02,"tips dan kondisi pasar hunian vertikal bertingkat banyak di kota besar",D3;D24;D32;D76;D92,"Parafrase Q02 (topik apartemen: tips, pajak, pasar, redevelopment)",Q02
+S03,"pemindahan ibu kota negara ke Kalimantan",D47;D48;D49;D50;D51;D52;D53;D54;D55,"Parafrase Q03 (topik Ibu Kota Nusantara/IKN)",Q03
+S04,"dokumen bukti kepemilikan sebidang lahan",D6;D25;D26;D78;D98,"Parafrase Q04 (topik hak atas tanah/sertifikat tanah)",Q04
+S05,"bisnis penginapan wisatawan dan properti hotel mewah",D7;D35;D73;D95,"Parafrase Q05 (topik hotel: hotel ilegal dan penjualan Hotel Gran Melia)",Q05
+S06,"pembangunan hunian vertikal bersubsidi bagi warga kurang mampu",D4;D28;D67;D72;D75,"Parafrase Q06 (topik pembangunan rusun subsidi)",Q06
+S07,"jalan bebas hambatan yang mempercepat konektivitas antarkota",D1;D50,"Parafrase Q07 (topik pembangunan/operasional jalan tol)",Q07
+S08,"kawasan pasar grosir tekstil di Jakarta Pusat",D70;D71;D77;D91,"Parafrase Q08 (topik kawasan Tanah Abang)",Q08
+S09,"penataan ulang kawasan pertokoan di Jakarta Selatan",D88;D92,"Parafrase Q09 (topik perombakan/revitalisasi Blok M)",Q09
+S10,"stadion sepak bola kebanggaan bangsa di Senayan",D8;D10;D11;D18;D21;D22,"Parafrase Q10 (topik Stadion Gelora Bung Karno/GBK)",Q10
+S11,"infrastruktur penampung air untuk irigasi dan pasokan air bersih",D12;D36,"Parafrase Q11 (topik bendungan/desalinasi pasokan air)",Q11
+S12,"kredit kepemilikan rumah dengan bunga murah",D66,"Parafrase Q12 (topik KPR/skema kredit rumah subsidi)",Q12
+S13,"nilai jual properti tempat tinggal di pasaran",D15;D16;D89;D93;D94;D96;D103;D115,"Parafrase Q13 (topik harga/nilai jual rumah)",Q13
+S14,"penanaman modal di bidang properti dan infrastruktur",D13;D27;D34;D64;D85;D105,"Parafrase Q14 (topik investasi properti/infrastruktur)",Q14
+S15,"pembebasan lahan yang memaksa warga pindah dari tempat tinggalnya",D9;D67;D70;D77;D91,"Parafrase Q15 (topik penggusuran/pembebasan lahan)",Q15

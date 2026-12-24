@@ -1,0 +1,56 @@
+# ============================================================
+# .gitignore - Prototipe Streamlit Tugas 3 (Temu Kembali Informasi)
+#
+# Hanya file runtime prototipe + notebook source code utama yang
+# dilacak Git. Laporan, dokumentasi, skrip pengembangan, notebook
+# modular lama, dan artefak lain tetap tersimpan di lokal tetapi
+# tidak ikut di-push ke GitHub.
+#
+# Konsep: abaikan semua file, lalu kecualikan yang diperlukan.
+# ============================================================
+
+# 1) Abaikan semuanya secara default
+*
+
+# 2) Kecualikan file/folder yang wajib ada di GitHub
+!.gitignore
+!README.md
+!requirements.txt
+!app.py
+!Tugas3_IR_SourceCode.ipynb
+
+!src/
+!src/**
+!data/
+!data/**
+!index/
+!index/**
+!evaluation/
+!evaluation/**
+
+# Opsional: konfigurasi Streamlit jika nanti ditambahkan
+!.streamlit/
+!.streamlit/**
+!.streamlit/config.toml
+
+# 3) Tetap abaikan cache, file sampingan, dan rahasia di dalam folder tersebut
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+*.tmp
+*.temp
+*.log
+*.bak
+*.orig
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.env
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key

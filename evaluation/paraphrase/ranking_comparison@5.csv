@@ -1,0 +1,16 @@
+﻿query_id,query,relevant_count,top5_tfidf,hits@5_tfidf,top5_bm25,hits@5_bm25,top5_semantic,hits@5_semantic,top5_hybrid,hits@5_hybrid,overlap_bm25_semantic,rank_shift_bm25_semantic,overlap_semantic_hybrid,rank_shift_semantic_hybrid,overlap_bm25_hybrid,rank_shift_bm25_hybrid
+S01,bantuan pemerintah agar masyarakat berpenghasilan rendah bisa memiliki tempat tinggal,10,D67;D66;D37;D72;D28,4,D67;D66;D37;D72;D28,4,D66;D2;D70;D100;D37,3,D66;D37;D28;D72;D2,4,2,1.5,3,2.0,4,1.0
+S02,tips dan kondisi pasar hunian vertikal bertingkat banyak di kota besar,5,D32;D74;D2;D76;D112,2,D32;D74;D112;D76;D107,2,D112;D105;D82;D79;D76,1,D112;D32;D76;D7;D82,2,2,1.5,3,1.333,3,1.333
+S03,pemindahan ibu kota negara ke Kalimantan,9,D55;D49;D10;D48;D50,4,D55;D49;D47;D48;D50,5,D55;D47;D13;D8;D48,3,D55;D47;D49;D48;D50,5,3,0.667,3,0.333,5,0.4
+S04,dokumen bukti kepemilikan sebidang lahan,5,D78;D26;D25;D98;D53,4,D78;D98;D53;D64;D26,3,D98;D78;D53;D72;D75,2,D78;D98;D53;D26;D25,4,3,0.667,3,0.667,4,0.25
+S05,bisnis penginapan wisatawan dan properti hotel mewah,4,D7;D73;D95;D106;D110,3,D7;D106;D73;D95;D110,3,D7;D35;D95;D16;D73,4,D7;D95;D73;D31;D35,4,3,1.0,4,1.5,3,0.667
+S06,pembangunan hunian vertikal bersubsidi bagi warga kurang mampu,5,D2;D32;D67;D28;D79,2,D32;D28;D67;D2;D99,2,D70;D71;D99;D112;D2,0,D99;D32;D2;D28;D112,1,2,1.5,3,1.667,4,2.0
+S07,jalan bebas hambatan yang mempercepat konektivitas antarkota,2,D50;D112;D1;D23;D7,2,D50;D112;D1;D23;D7,2,D112;D50;D48;D81;D47,1,D112;D50;D1;D48;D82,2,2,1.0,3,0.333,3,0.667
+S08,kawasan pasar grosir tekstil di Jakarta Pusat,4,D2;D31;D91;D77;D18,2,D31;D17;D74;D34;D18,0,D90;D7;D82;D31;D112,0,D31;D7;D91;D112;D77,2,1,3.0,3,1.333,1,0.0
+S09,penataan ulang kawasan pertokoan di Jakarta Selatan,2,D91;D77;D90;D70;D88,1,D91;D77;D90;D70;D88,1,D91;D88;D92;D82;D77,2,D91;D77;D88;D70;D90,1,3,2.0,3,1.333,5,0.8
+S10,stadion sepak bola kebanggaan bangsa di Senayan,6,D11;D8;D17;D18;D10,4,D11;D17;D8;D18;D10,4,D11;D8;D10;D21;D18,5,D11;D8;D17;D10;D18,4,4,1.0,4,0.25,5,0.8
+S11,infrastruktur penampung air untuk irigasi dan pasokan air bersih,2,D36;D86;D104;D108;D12,2,D36;D104;D108;D86;D12,2,D36;D12;D64;D108;D104,2,D36;D104;D12;D108;D86,2,4,1.75,4,1.0,5,0.8
+S12,kredit kepemilikan rumah dengan bunga murah,1,D100;D66;D79;D80;D37,1,D100;D66;D79;D99;D37,1,D79;D80;D66;D37;D99,1,D79;D66;D100;D80;D37,1,4,1.25,4,1.0,4,1.0
+S13,nilai jual properti tempat tinggal di pasaran,8,D2;D85;D80;D115;D31,1,D85;D31;D115;D7;D32,1,D79;D80;D76;D2;D29,0,D80;D31;D76;D2;D94,1,0,0.0,3,0.333,1,0.0
+S14,penanaman modal di bidang properti dan infrastruktur,6,D34;D26;D39;D25;D14,1,D34;D14;D30;D53;D107,1,D32;D80;D98;D79;D34,1,D34;D80;D78;D98;D14,1,1,4.0,3,1.667,2,1.5
+S15,pembebasan lahan yang memaksa warga pindah dari tempat tinggalnya,5,D67;D107;D79;D72;D28,1,D107;D67;D79;D75;D72,1,D29;D98;D4;D9;D28,1,D4;D28;D107;D72;D47,0,0,0.0,2,2.5,2,1.5

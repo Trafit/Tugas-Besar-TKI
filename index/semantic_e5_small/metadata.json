@@ -1,0 +1,22 @@
+{
+  "model_name": "intfloat/multilingual-e5-small",
+  "embedding_dim": 384,
+  "num_docs": 110,
+  "max_seq_length": 512,
+  "batch_size": 32,
+  "normalize": true,
+  "query_prefix": "query: ",
+  "passage_prefix": "passage: ",
+  "encode_seconds": 430.55,
+  "token_stats": {
+    "tokens_min": 419,
+    "tokens_max": 1436,
+    "tokens_mean": 663.73,
+    "tokens_median": 637.5,
+    "docs_exceeding_max_seq_length": 81,
+    "total_docs": 110
+  },
+  "sentence_transformers_version": "6.3.0",
+  "torch_version": "2.7.1+cu118",
+  "transformers_version": "5.12.1"
+}
