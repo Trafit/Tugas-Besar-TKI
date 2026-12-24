@@ -51,22 +51,28 @@ def get_url() -> str:
 
 
 def page_state(page) -> str:
-    """Kembalikan 'ready', 'sleeping', atau 'loading'."""
-    try:
-        body = page.locator("body").inner_text(timeout=5_000).lower()
-    except PlaywrightError:
-        body = ""
+    """Kembalikan 'ready', 'sleeping', atau 'loading'.
 
-    if any(marker in body for marker in SLEEP_MARKERS):
-        return "sleeping"
-
-    for selector in APP_READY_SELECTORS:
+    Streamlit Community Cloud dapat membungkus aplikasi dalam iframe
+    (misalnya ``https://<app>.streamlit.app/~/+/``), sehingga seluruh frame
+    perlu diperiksa, bukan hanya dokumen utama.
+    """
+    for frame in page.frames:
         try:
-            loc = page.locator(selector).first
-            if loc.count() > 0 and loc.is_visible():
-                return "ready"
+            body = frame.locator("body").inner_text(timeout=5_000).lower()
         except PlaywrightError:
-            continue
+            body = ""
+        if any(marker in body for marker in SLEEP_MARKERS):
+            return "sleeping"
+
+    for frame in page.frames:
+        for selector in APP_READY_SELECTORS:
+            try:
+                loc = frame.locator(selector).first
+                if loc.count() > 0 and loc.is_visible():
+                    return "ready"
+            except PlaywrightError:
+                continue
     return "loading"
 
 
@@ -81,26 +87,27 @@ def wait_for_state(page, timeout_seconds: int) -> str:
 
 
 def click_wake(page) -> bool:
-    candidates = (
-        page.get_by_role("button", name=WAKE_TEXT),
-        page.get_by_role("link", name=WAKE_TEXT),
-        page.locator("button, a, [role='button']").filter(has_text=WAKE_TEXT),
-    )
-    for locator in candidates:
-        try:
-            count = locator.count()
-        except PlaywrightError:
-            continue
-        for index in range(min(count, 3)):
-            element = locator.nth(index)
+    for frame in page.frames:
+        candidates = (
+            frame.get_by_role("button", name=WAKE_TEXT),
+            frame.get_by_role("link", name=WAKE_TEXT),
+            frame.locator("button, a, [role='button']").filter(has_text=WAKE_TEXT),
+        )
+        for locator in candidates:
             try:
-                if not element.is_visible():
-                    continue
-                print("  Tombol bangunkan ditemukan; mengklik...", flush=True)
-                element.click(timeout=15_000)
-                return True
+                count = locator.count()
             except PlaywrightError:
                 continue
+            for index in range(min(count, 3)):
+                element = locator.nth(index)
+                try:
+                    if not element.is_visible():
+                        continue
+                    print("  Tombol bangunkan ditemukan; mengklik...", flush=True)
+                    element.click(timeout=15_000)
+                    return True
+                except PlaywrightError:
+                    continue
     return False
 
 
@@ -178,8 +185,15 @@ def main() -> int:
             if not ok:
                 try:
                     print(f"  URL terakhir: {page.url}", flush=True)
-                    body = page.locator("body").inner_text(timeout=5_000)
-                    print("  Cuplikan halaman:", " ".join(body.split())[:400], flush=True)
+                    snippets = []
+                    for frame in page.frames:
+                        try:
+                            text = frame.locator("body").inner_text(timeout=2_000)
+                            if text.strip():
+                                snippets.append(" ".join(text.split())[:200])
+                        except PlaywrightError:
+                            continue
+                    print("  Cuplikan halaman:", " | ".join(snippets)[:400], flush=True)
                 except PlaywrightError:
                     pass
             context.close()
