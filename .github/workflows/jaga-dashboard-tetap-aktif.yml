@@ -20,9 +20,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      # Default mengikuti nama repo. Jika URL Streamlit berbeda, atur Repository Variable
+      # Default mengikuti URL deployment Streamlit. Jika URL berubah, atur Repository Variable
       # STREAMLIT_APP_URL di Settings -> Secrets and variables -> Actions -> Variables.
-      APP_URL: ${{ vars.STREAMLIT_APP_URL || 'https://tugas-besar-tki.streamlit.app/' }}
+      APP_URL: ${{ vars.STREAMLIT_APP_URL || 'https://temuproperti.streamlit.app/' }}
 
     steps:
       - name: Checkout repository

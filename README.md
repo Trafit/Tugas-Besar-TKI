@@ -141,10 +141,11 @@ berjalan otomatis setiap 4 jam dan dapat dijalankan manual dari tab **Actions**:
    tombol bangunkan otomatis lalu menunggu dashboard siap.
 3. Gagal membuka dashboard setelah 3 percobaan → workflow berstatus gagal.
 
-URL default adalah `https://tugas-besar-tki.streamlit.app/`. Jika URL deployment berbeda,
-atur **Repository Variable** `STREAMLIT_APP_URL` di *Settings → Secrets and variables →
-Actions → Variables*. Catatan: GitHub menonaktifkan workflow terjadwal pada repo publik
-setelah 60 hari tanpa aktivitas repo; buka tab Actions dan aktifkan kembali bila perlu.
+URL default adalah `https://temuproperti.streamlit.app/`. Jika suatu saat URL deployment
+berubah, atur **Repository Variable** `STREAMLIT_APP_URL` di *Settings → Secrets and
+variables → Actions → Variables*. Catatan: GitHub menonaktifkan workflow terjadwal pada
+repo publik setelah 60 hari tanpa aktivitas repo; buka tab Actions dan aktifkan kembali
+bila perlu.
 
 ### 3. Notebook
 

@@ -10,7 +10,7 @@ Cara kerja:
    kode 1 agar GitHub Actions menandai run gagal.
 
 Variabel lingkungan:
-- APP_URL: URL dashboard Streamlit (default: https://tugas-besar-tki.streamlit.app/)
+- APP_URL: URL dashboard Streamlit (default: https://temuproperti.streamlit.app/)
 - PLAYWRIGHT_CHANNEL: opsional, misalnya "msedge" untuk uji lokal di Windows.
 """
 from __future__ import annotations
@@ -25,7 +25,7 @@ from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import sync_playwright
 
-DEFAULT_URL = "https://tugas-besar-tki.streamlit.app/"
+DEFAULT_URL = "https://temuproperti.streamlit.app/"
 WAKE_TEXT = re.compile(r"(get this app back up|wake\s+(it\s+)?up)", re.I)
 SLEEP_MARKERS = (
     "this app has gone to sleep",
