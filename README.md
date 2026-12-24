@@ -76,22 +76,6 @@ tugas3_ir/
 │   ├── ranking_comparison@5.csv, @10.csv
 │   ├── combined_summary@5.csv, @10.csv
 │   └── paraphrase/                             # hasil set query parafrase
-├── Docs/
-│   ├── LAPORAN_TUGAS3.md
-│   ├── Laporan Tugas 3 - Semantic Search dan Hybrid Search.docx
-│   ├── Laporan-Tugas3-TKI.pdf                 # laporan final (20 halaman)
-│   ├── VIDEO_DEMO_SCRIPT.md                    # panduan merekam video 5–7 menit
-│   ├── grafik_evaluasi@5.png
-│   ├── prototype_screenshot.png
-│   └── prototype_hybrid_screenshot.png
-└── scripts/
-    ├── run_evaluation.py                       # evaluasi kedua set query
-    ├── combine_evaluation.py                   # ringkasan gabungan 30 query
-    ├── build_notebook.py
-    ├── build_report.py
-    ├── md_to_docx.py
-    ├── convert_pdf.ps1
-    └── export_all.ps1
 ```
 
 ## Instalasi
