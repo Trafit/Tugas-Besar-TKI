@@ -10,7 +10,8 @@ pengayaan **Hybrid Search dengan Reciprocal Rank Fusion (RRF)**.
 
 > **Isi repo GitHub:** hanya file yang diperlukan untuk prototipe Streamlit
 > (`app.py`, `.streamlit/config.toml`, `requirements.txt`, `README.md`, `src/`, `data/`,
-> `index/`, `evaluation/`) dan notebook source code utama `Tugas3_IR_SourceCode.ipynb`.
+> `index/`, `evaluation/`), workflow penjaga dashboard (`.github/workflows/`,
+> `.github/scripts/`), dan notebook source code utama `Tugas3_IR_SourceCode.ipynb`.
 > Laporan, dokumentasi, screenshot, notebook modular lama, dan skrip pengembangan tetap
 > tersimpan lokal serta diabaikan oleh `.gitignore`.
 
@@ -37,6 +38,9 @@ Transformers. Model card: <https://huggingface.co/intfloat/multilingual-e5-small
 tugas3_ir/
 ├── app.py                                      # dashboard Streamlit: Cari, Bandingkan, Cara Kerja, Evaluasi
 ├── .streamlit/config.toml                      # tema editorial & pengaturan browser
+├── .github/
+│   ├── workflows/jaga-dashboard-tetap-aktif.yml  # cron 4 jam: buka & bangunkan app
+│   └── scripts/jaga_dashboard.py               # Playwright headless + klik tombol wake
 ├── Tugas3_IR_SourceCode.ipynb                  # notebook mandiri (tanpa import src/)
 ├── Tugas3_IR_Semantic_Search_Properti_Tatakota.ipynb   # notebook modular (lokal, diabaikan Git)
 ├── README.md
@@ -125,7 +129,24 @@ Fitur:
   dengan bar dan bintang, pilihan set query (kata kunci/parafrase) dan K=5/10, temuan utama,
   serta tabel metrik per query.
 
-### 2. Notebook
+### 2. Menjaga Dashboard Tetap Aktif
+
+Streamlit Community Cloud menidurkan aplikasi setelah lama tanpa pengunjung. Workflow
+**`Jaga Dashboard Tetap Aktif`** (`.github/workflows/jaga-dashboard-tetap-aktif.yml`)
+berjalan otomatis setiap 4 jam dan dapat dijalankan manual dari tab **Actions**:
+
+1. Membuka URL dashboard dengan Chromium headless (Playwright) sehingga tercatat sebagai
+   sesi pengunjung nyata.
+2. Jika halaman tidur Streamlit muncul, skrip `.github/scripts/jaga_dashboard.py` menekan
+   tombol bangunkan otomatis lalu menunggu dashboard siap.
+3. Gagal membuka dashboard setelah 3 percobaan → workflow berstatus gagal.
+
+URL default adalah `https://tugas-besar-tki.streamlit.app/`. Jika URL deployment berbeda,
+atur **Repository Variable** `STREAMLIT_APP_URL` di *Settings → Secrets and variables →
+Actions → Variables*. Catatan: GitHub menonaktifkan workflow terjadwal pada repo publik
+setelah 60 hari tanpa aktivitas repo; buka tab Actions dan aktifkan kembali bila perlu.
+
+### 3. Notebook
 
 Tersedia dua versi notebook yang keduanya sudah dieksekusi tanpa error:
 
@@ -153,7 +174,7 @@ menjadi penghubung langsung antara notebook, engine, dan prototipe Streamlit.
 python -m nbconvert --to notebook --execute --inplace Tugas3_IR_Semantic_Search_Properti_Tatakota.ipynb
 ```
 
-### 3. Reproduksi pipeline dari terminal
+### 4. Reproduksi pipeline dari terminal
 
 ```bash
 python src/preprocessing.py
@@ -176,7 +197,7 @@ for method in ["tfidf", "bm25", "semantic", "hybrid"]:
         print(method, r.rank, r.doc_id, r.score, r.title)
 ```
 
-### 4. Regenerasi laporan (opsional, butuh Microsoft Word untuk PDF)
+### 5. Regenerasi laporan (opsional, butuh Microsoft Word untuk PDF)
 
 ```powershell
 python scripts/build_report.py

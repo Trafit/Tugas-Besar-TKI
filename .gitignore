@@ -33,6 +33,13 @@
 !.streamlit/**
 !.streamlit/config.toml
 
+# Workflow GitHub Actions: penjaga dashboard Streamlit
+!.github/
+!.github/workflows/
+!.github/workflows/jaga-dashboard-tetap-aktif.yml
+!.github/scripts/
+!.github/scripts/jaga_dashboard.py
+
 # 3) Tetap abaikan cache, file sampingan, dan rahasia di dalam folder tersebut
 __pycache__/
 *.py[cod]

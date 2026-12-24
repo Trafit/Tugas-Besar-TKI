@@ -1,0 +1,43 @@
+name: Jaga Dashboard Tetap Aktif
+
+on:
+  schedule:
+    # Setiap 4 jam (UTC). Streamlit Community Cloud tidur setelah ~12 jam tanpa pengunjung.
+    # Menit 17 dipilih untuk menghindari penumpukan jadwal di awal jam.
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jaga-dashboard-tetap-aktif
+  cancel-in-progress: false
+
+jobs:
+  jaga-aktif:
+    name: Buka & bangunkan dashboard Streamlit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Default mengikuti nama repo. Jika URL Streamlit berbeda, atur Repository Variable
+      # STREAMLIT_APP_URL di Settings -> Secrets and variables -> Actions -> Variables.
+      APP_URL: ${{ vars.STREAMLIT_APP_URL || 'https://tugas-besar-tki.streamlit.app/' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Siapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pasang Playwright dan Chromium
+        run: |
+          python -m pip install --quiet --upgrade pip
+          python -m pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Buka dashboard dan bangunkan jika tertidur
+        run: python .github/scripts/jaga_dashboard.py
