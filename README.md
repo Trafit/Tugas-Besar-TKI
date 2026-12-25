@@ -8,12 +8,10 @@ Proyek ini membangun **Semantic Search** berbasis embedding Transformer, memband
 dengan metode klasik **TF-IDF + cosine** dan **BM25 Okapi** dari Tugas 2, lalu menambahkan
 pengayaan **Hybrid Search dengan Reciprocal Rank Fusion (RRF)**.
 
-> **Isi repo GitHub:** hanya file yang diperlukan untuk prototipe Streamlit
-> (`app.py`, `.streamlit/config.toml`, `requirements.txt`, `README.md`, `src/`, `data/`,
-> `index/`, `evaluation/`), workflow penjaga dashboard (`.github/workflows/`,
-> `.github/scripts/`), dan notebook source code utama `Tugas3_IR_SourceCode.ipynb`.
-> Laporan, dokumentasi, screenshot, notebook modular lama, dan skrip pengembangan tetap
-> tersimpan lokal serta diabaikan oleh `.gitignore`.
+> **Isi repo GitHub:** berkas runtime prototipe Streamlit (`app.py`, `.streamlit/config.toml`,
+> `requirements.txt`, `src/`, `data/`, `index/`, `evaluation/`), workflow penjaga dashboard
+> (`.github/workflows/`, `.github/scripts/`), dan notebook source code utama
+> `Tugas3_IR_SourceCode.ipynb`.
 
 ## Model Embedding
 
@@ -36,15 +34,15 @@ Transformers. Model card: <https://huggingface.co/intfloat/multilingual-e5-small
 
 ```
 tugas3_ir/
-├── app.py                                      # dashboard Streamlit: Cari, Bandingkan, Cara Kerja, Evaluasi
-├── .streamlit/config.toml                      # tema editorial & pengaturan browser
 ├── .github/
 │   ├── workflows/jaga-dashboard-tetap-aktif.yml  # cron 4 jam: buka & bangunkan app
 │   └── scripts/jaga_dashboard.py               # Playwright headless + klik tombol wake
+├── .streamlit/config.toml                      # tema editorial & pengaturan browser
+├── app.py                                      # dashboard Streamlit: Cari, Bandingkan, Cara Kerja, Evaluasi
 ├── Tugas3_IR_SourceCode.ipynb                  # notebook mandiri (tanpa import src/)
-├── Tugas3_IR_Semantic_Search_Properti_Tatakota.ipynb   # notebook modular (lokal, diabaikan Git)
 ├── README.md
 ├── requirements.txt
+├── .gitignore
 ├── src/
 │   ├── preprocessing.py                        # dari Tugas 2
 │   ├── indexing.py                             # dari Tugas 2
@@ -68,14 +66,14 @@ tugas3_ir/
 │       ├── doc_embeddings.npy                  # (110, 384) float32
 │       ├── doc_ids.json
 │       └── metadata.json
-├── evaluation/
-│   ├── queries.csv                             # 15 query kata kunci Tugas 2 + GT
-│   ├── queries_semantic.csv                    # 15 query parafrase + GT
-│   ├── evaluation_summary@5.csv, @10.csv
-│   ├── evaluation_detail@5.csv, @10.csv
-│   ├── ranking_comparison@5.csv, @10.csv
-│   ├── combined_summary@5.csv, @10.csv
-│   └── paraphrase/                             # hasil set query parafrase
+└── evaluation/
+    ├── queries.csv                             # 15 query kata kunci Tugas 2 + GT
+    ├── queries_semantic.csv                    # 15 query parafrase + GT
+    ├── evaluation_summary@5.csv, @10.csv
+    ├── evaluation_detail@5.csv, @10.csv
+    ├── ranking_comparison@5.csv, @10.csv
+    ├── combined_summary@5.csv, @10.csv
+    └── paraphrase/                             # hasil set query parafrase
 ```
 
 ## Instalasi
@@ -133,10 +131,6 @@ bila perlu.
 
 ### 3. Notebook
 
-Tersedia dua versi notebook yang keduanya sudah dieksekusi tanpa error:
-
-**a. Notebook self-contained (disarankan untuk pengumpulan source code)**
-
 `Tugas3_IR_SourceCode.ipynb` berisi seluruh kode inti di dalam notebook tanpa
 mengimpor folder `src/`. Dataset mentah Tugas 1 (116 baris menjadi 110 dokumen unik)
 serta 15 query kata kunci + 15 query parafrase tertanam di dalam notebook, sehingga
@@ -149,25 +143,13 @@ P@K/R@K/F1@K/NDCG@K/MRR@K/MAP@K pada K=5 dan K=10, grafik, analisis, dan kesimpu
 python -m nbconvert --to notebook --execute --inplace Tugas3_IR_SourceCode.ipynb
 ```
 
-**b. Notebook modular (memakai engine `src/`)**
-
-`Tugas3_IR_Semantic_Search_Properti_Tatakota.ipynb` mengimpor `src.modern_engine` dan
-`src.evaluation_modern`, serta membaca `data/`, `index/`, dan `evaluation/`. Versi ini
-menjadi penghubung langsung antara notebook, engine, dan prototipe Streamlit.
-
-```bash
-python -m nbconvert --to notebook --execute --inplace Tugas3_IR_Semantic_Search_Properti_Tatakota.ipynb
-```
-
 ### 4. Reproduksi pipeline dari terminal
 
 ```bash
 python src/preprocessing.py
 python src/indexing.py
 python src/semantic_search.py "bantuan pemerintah untuk membeli rumah pertama"
-python scripts/run_evaluation.py
-python scripts/combine_evaluation.py
-python -m nbconvert --to notebook --execute --inplace Tugas3_IR_Semantic_Search_Properti_Tatakota.ipynb
+python -m nbconvert --to notebook --execute --inplace Tugas3_IR_SourceCode.ipynb
 ```
 
 Contoh pemakaian engine:
@@ -181,16 +163,6 @@ for method in ["tfidf", "bm25", "semantic", "hybrid"]:
                            method=method, top_k=5):
         print(method, r.rank, r.doc_id, r.score, r.title)
 ```
-
-### 5. Regenerasi laporan (opsional, butuh Microsoft Word untuk PDF)
-
-```powershell
-python scripts/build_report.py
-python scripts/md_to_docx.py
-powershell -ExecutionPolicy Bypass -File scripts/convert_pdf.ps1
-```
-
-Atau jalankan sekaligus: `powershell -ExecutionPolicy Bypass -File scripts/export_all.ps1`.
 
 ## Rumus
 
@@ -279,9 +251,6 @@ selalu unggul; Hybrid RRF adalah pilihan paling seimbang. Detail lengkap ada di 
 
 ## Catatan Video Demonstrasi
 
-Video demonstrasi 5–7 menit tidak dapat direkam otomatis oleh lingkungan ini. Naskah
-lengkap per menit (termasuk perintah, query yang diketik, dan poin narasi) tersedia di
-**`Docs/VIDEO_DEMO_SCRIPT.md`** serta ringkasannya di **Lampiran D** laporan
-(`Docs/LAPORAN_TUGAS3.md` atau PDF halaman terakhir): latar belakang → notebook
-(embedding & semantic) → demo Streamlit Semantic vs BM25 → Hybrid RRF → halaman Evaluasi 
-dan Cara Kerja.
+Video demonstrasi berdurasi 5–7 menit mencakup alur: latar belakang → notebook (embedding
+& semantic) → demo Streamlit Semantic vs BM25 → Hybrid RRF dan halaman Bandingkan →
+halaman Evaluasi → halaman Cara Kerja → kesimpulan.
